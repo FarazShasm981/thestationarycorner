@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="./images/logo1.png" type="image/x-icon" />
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+    <title>The Stationary Corner</title>
+  </head>
+  <body>
+    <!-- Header Section Start -->
+    <header class="header">
+      <div class="header-1">
+        <a href="#" class="logo"
+          ><img src="./images/logo1.png" alt="" height="60"
+        /></a>
+        <form action="#" class="search-form">
+          <input
+            type="search"
+            name=""
+            id="search-box"
+            placeholder="Search Here...."
+          />
+          <label for="search-box" class="fas fa-search"></label>
+        </form>
+        <div class="icons">
+          <div id="search-btn" class="fas fa-search"></div>
+          <a href="#" class="fas fa-heart"></a>
+          <a href="#" class="fas fa-shopping-cart" id="cart"></a>
+          <span class="order">0</span>
+          <div id="login-btn" class="fas fa-user" onclick="loginForm()"></div>
+        </div>
+      </div>
+      <div class="header-2">
+        <nav class="navbar">
+          <a href="./index.html">home</a>
+          <a href="./featured.html">featured</a>
+          <a href="./arrival.html">arrivals</a>
+          <a href="./blog.html">blogs</a>
+          <a href="./contactform.html">contact</a>
+        </nav>
+      </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Bottom Navbar Section Start -->
+    <div class="bottom-navbar">
+      <nav class="navbar">
+        <a href="./index.html" class="fas fa-home"></a>
+        <a href="#" class="fas fa-list"></a>
+        <a href="#" class="fas fa-tags"></a>
+        <a href="#" class="fas fa-comments"></a>
+        <a href="./blog.html" class="fas fa-blog"></a>
+      </nav>
+    </div>
+    <!-- Bottom Navbar Section End -->
+
+    <!-- Login Form Section Start -->
+    <div class="login-form-container">
+      <div
+        id="close-login-btn"
+        class="fas fa-times"
+        onclick="closeForm()"
+      ></div>
+      <form action="#">
+        <h3>sign in</h3>
+        <span>email</span>
+        <input
+          type="email"
+          name=""
+          placeholder="Enter your email.."
+          id="loginEmail"
+          class="inp-box"
+        />
+        <span>password</span>
+        <input
+          type="password"
+          name=""
+          placeholder="Enter your password.."
+          id="loginPass"
+          class="inp-box"
+        />
+        <div class="checkbox">
+          <input type="checkbox" name="" id="remember-me" />
+          <label for="remember-me">remember me</label>
+        </div>
+        <input type="button" class="btn" value="sign in" onclick="loginDB()" />
+        <p>forgot password ? <a href="#">Click here</a></p>
+        <p>don't have an account ? <a href="#" id="signup" onclick="signUpForm()">create</a></p>
+      </form>
+    </div>
+    <!-- Login Form Section End -->
+     <!--Sign up Form  -->
+    <div class="signup-form-container">
+      <div
+        id="close-login-btn"
+        class="fas fa-times"
+        onclick="closeForm()"
+      ></div>
+      <form action="">
+        <h3>sign up</h3>
+        <span>email</span>
+        <input
+          type="email"
+          name=""
+          placeholder="Enter your email.."
+          id="signupemail"
+          class="inp-box"
+        />
+        <span>password</span>
+        <input
+          type="password"
+          name=""
+          placeholder="Enter your password.."
+          id="signuppass"
+          class="inp-box"
+        />
+        <div class="checkbox">
+          <input type="checkbox" name="" id="remember-me" />
+          <label for="remember-me">remember me</label>
+        </div>
+        <input type="button" class="btn" value="sign up" onclick="signUpinDB()"/>
+        <p>already have an account ? <a href="#" onclick="loginForm()">login</a></p>
+      </form>
+    </div>
+    <!-- Signup Form Section End -->
+    <!-- Add to cart tab start -->
+    <div class="addToCart-container">
+      <div class="cart-tab">
+        <h1>Add to cart</h1>
+        <div class="cartList">
+          <!-- <div class="item">
+            <div class="image">
+              <img src="./images/homePic1.webp" alt="" />
+            </div>
+            <div class="item-name">name</div>
+            <div class="total-price">350</div>
+            <div class="quantity">
+              <span><</span>
+              <span>1</span>
+              <span>></span>
+            </div>
+          </div> -->
+        </div>
+        <div class="btns">
+          
+          <button class="close">close</button>
+        </div>
+      </div>
+    </div>
+    <!-- Add to cart tab end -->
+    <!-- HOme Section -->
+    <section class="home" id="home">
+      <div class="row">
+        <div class="content">
+          <h3>who we are !</h3>
+          <p>
+            We are proud to have an excellent quality of art ,office & school
+            supplies and gift collection that can leave a lasting impression.
+            With our user-friendly website, you can browse and place orders with
+            ease, knowing that your preferred paper goods are only a click away.
+            Our online stationery items store meets the various needs of each
+            and every consumer, be they a professional looking for innovative
+            equipment or a student experimenting with creativity. With our
+            wonderful collection, you can improve the atmosphere of the place of
+            work and turn it into a positive place. We also give an experience
+            that reflects your dedication to quality. Experience the world of
+            high-end stationery at its best by exploring, shopping, and engaging
+            yourself.
+          </p>
+          <a href="./blog.html" class="btn">explore more</a>
+        </div>
+        <div class="swiper books-slider">
+          <div class="swiper-wrapper">
+            <a href="" class="swiper-slide"
+              ><img src="./images/homePic1.webp" alt=""
+            /></a>
+            <a href="" class="swiper-slide"
+              ><img src="./images/papercutter.webp" alt=""
+            /></a>
+            <a href="" class="swiper-slide"
+              ><img src="./images/homePic3.webp" alt=""
+            /></a>
+            <a href="" class="swiper-slide"
+              ><img src="./images/homePic4.webp" alt=""
+            /></a>
+            <a href="" class="swiper-slide"
+              ><img src="./images/homePic5.webp" alt=""
+            /></a>
+            <a href="" class="swiper-slide"
+              ><img src="./images/homePic6.webp" alt=""
+            /></a>
+          </div>
+          <!-- <img
+            src="./images/bookshelf-removebg-preview.png"
+            class="stand"
+            alt=""
+          /> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Section Start -->
+    <section class="icons-container">
+      <div class="icons">
+        <i class="fas fa-plane"></i>
+        <div class="content">
+          <h3>free shipping</h3>
+          <p>order over $100</p>
+        </div>
+      </div>
+      <div class="icons">
+        <i class="fas fa-lock"></i>
+        <div class="content">
+          <h3>secure payment</h3>
+          <p>100 secure payment</p>
+        </div>
+      </div>
+      <div class="icons">
+        <i class="fas fa-redo-alt"></i>
+        <div class="content">
+          <h3>easy returns</h3>
+          <p>10 days return</p>
+        </div>
+      </div>
+      <div class="icons">
+        <i class="fas fa-headset"></i>
+        <div class="content">
+          <h3>24/7 support</h3>
+          <p>call us anytime</p>
+        </div>
+      </div>
+    </section>
+    <!-- Icon Section Start -->
+
+    <!-- Featured Section Start -->
+    <section class="featured" id="featured">
+      <h1 class="heading"><span>our collections</span></h1>
+      <div class="swiper featured-slider">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic1.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>ball pens</h3>
+              <div class="price">Rs.345 <span>540</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic1.webp','Ball Pens','345')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic11.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Acrylic Paint Set</h3>
+              <div class="price">Rs.399 <span>699</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic11.webp','Arcyylic Paint Set ','399')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic3.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>drawing pad</h3>
+              <div class="price">Rs.1075 <span>1450</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic3.webp','Drawing Pad','1075')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic4.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>sketch book</h3>
+              <div class="price">Rs.1270 <span>2099</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic4.webp','Sketch Book','1270')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic5.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Lunch box</h3>
+              <div class="price">Rs.940 <span>1300</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic5.webp','Lunch Box','940')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic6.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>oil paints</h3>
+              <div class="price">Rs.540 <span>850</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic6.webp','Oil Paints','540')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic7.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>water colors</h3>
+              <div class="price">Rs. 790 <span>1020</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic7.webp','Water Colors','790')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic8.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>colored creepe papers</h3>
+              <div class="price">Rs 120 <span>150</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic8.webp','Colored Creepe Papers','120')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic9.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>office calculators</h3>
+              <div class="price">Rs 885 <span>900</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic9.webp','Office Calculators','885')">Add to cart</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="icons">
+              <a href="#" class="fas fa-search"></a>
+              <a href="#" class="fas fa-heart"></a>
+              <a href="#" class="fas fa-eye"></a>
+            </div>
+            <div class="image">
+              <img src="./images/homePic10.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>desk organizers</h3>
+              <div class="price">Rs 875 <span>1200</span></div>
+              <a href="#" class="btn" onclick="addtocart('./images/homePic10.webp','Desk Organizers','875')">Add to cart</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </section>
+    <!-- Featured Section End -->
+    <!-- NEWSletter Section starts -->
+    <section class="newsletter">
+      <form action="">
+        <h3>subscribe us for latest updates</h3>
+        <input
+          type="email"
+          name=""
+          id=""
+          placeholder="Enter Your Email"
+          class="box"
+        />
+        <input type="submit" value="subscribe" class="btn" />
+      </form>
+    </section>
+    <!-- NEWSletter Section end -->
+
+    <!-- Arrival Section start -->
+    <section class="arrival" id="arrival">
+      <h1 class="heading"><span>new arrivals</span></h1>
+      <div class="swiper arrivals-slider">
+        <div class="swiper-wrapper">
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg1.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Parker gift set</h3>
+              <div class="price">Rs. 2020 <span>2200</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg2.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>office desk accessories</h3>
+              <div class="price">Rs. 4700 <span>5300</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg3.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>arcylic deal for artist</h3>
+              <div class="price">Rs. 1570 <span>1890</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg4.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>sketching kit for artist</h3>
+              <div class="price">Rs. 2800 <span>3500</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg5.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Calligraphy kit for artists</h3>
+              <div class="price">Rs. 1700 <span>2130</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="swiper arrivals-slider">
+        <div class="swiper-wrapper">
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/arrImg6.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>oil paints & brush kit for beginners</h3>
+              <div class="price">Rs. 1390 <span>1800</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/homePic7.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>winsor water color 12 half</h3>
+              <div class="price">Rs. 4500 <span>5200</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/homePic8.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>computer paper mix color a/4 60(sheets)</h3>
+              <div class="price">Rs. 345 <span>450</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/homePic9.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>China casio superior calculator Mj-120D plus</h3>
+              <div class="price">Rs. 850 <span>1050</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+          <a href="" class="swiper-slide box">
+            <div class="image">
+              <img src="./images/homePic10.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>metal mesh organizer with drawer</h3>
+              <div class="price">Rs. 1860 <span>2300</span></div>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Arrival Section end -->
+
+    <!-- Deal Section start -->
+    <section class="deal">
+      <div class="content">
+        <h3>deal of the day</h3>
+        <h1>upto 50% off</h1>
+        <p>
+          Used for journaling, taking class notes, sketching, or organizing
+          thoughts. Can be bound like a book, have a spiral binding, or consist
+          of loose pages in a three-ring binder. They are a reliable, low-tech
+          tool that requires no power or internet connection
+        </p>
+        <a href="#" class="btn" onclick="addtocart('./images/mockupimg2.jpg','Note Book','540')">shop now</a>
+      </div>
+      <div class="image">
+        <img src="./images/mockupimg2.jpg" alt="" />
+      </div>
+    </section>
+    <!-- Deal Section end -->
+    <!-- Blog Section Start -->
+    <section class="blogs" id="blogs">
+      <h1 class="heading"><span>our blogs</span></h1>
+      <div class="swiper blogs-slider">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide box">
+            <div class="image">
+              <img src="./images/blogimg.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>
+                Tired of Losing Your Tools? Here’s Why a Complete Geometry Box
+                Is a Must-Have for Students
+              </h3>
+              <p>Oct , 2025</p>
+              <a href="./blog.html" class="btn">read more</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="image">
+              <img src="./images/blogimg2.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>
+                Accidentally Wrote the Wrong Word? How Fluid Ink Remover Helps
+                You Correct Mistakes Instantly
+              </h3>
+              <p>Oct , 2025</p>
+              <a href="./blog.html" class="btn">read more</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="image">
+              <img src="./images/blogImg3.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>
+                Creative Ways Teachers Can Use Flash Cards for Better Home
+                Learning
+              </h3>
+              <p>Oct , 2025</p>
+              <a href="./blog.html" class="btn">read more</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="image">
+              <img src="./images/blog4.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Discover Top-Quality Craft Accessories Online</h3>
+              <p>
+                Oct , 2025
+                <br />
+                The Winsor & Newton Galeria Acrylic Paints 10x60ml Tube Set for
+                Artists.
+              </p>
+              <a href="./blog.html" class="btn">read more</a>
+            </div>
+          </div>
+          <div class="swiper-slide box">
+            <div class="image">
+              <img src="./images/blog5.webp" alt="" />
+            </div>
+            <div class="content">
+              <h3>Winsor & Newton Galeria Acrylic Paints 10x60ml Tube Set</h3>
+              <p>
+                Oct , 2025
+                <br />
+                The Winsor & Newton Galeria Acrylic Paints 10x60ml Tube Set for
+                Artists.
+                <br />
+                <a href="./blog.html" class="btn">read more</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Blog Section End -->
+    <!-- footer section starts -->
+    <section class="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>our locations</h3>
+          <a href=""><i class="fas fa-map-marker-alt"></i>karachi</a>
+          <a href=""><i class="fas fa-map-marker-alt"></i>landhi branch</a>
+          <a href=""><i class="fas fa-map-marker-alt"></i>malir branch</a>
+          <a href=""><i class="fas fa-map-marker-alt"></i>gulshan branch</a>
+        </div>
+        <div class="box">
+          <h3>quick links</h3>
+          <a href=""><i class="fas fa-arrow-right"></i>home</a>
+          <a href=""><i class="fas fa-arrow-right"></i>featured</a>
+          <a href=""><i class="fas fa-arrow-right"></i>arrivals</a>
+          <a href=""><i class="fas fa-arrow-right"></i>reviews</a>
+          <a href=""><i class="fas fa-arrow-right"></i>blogs</a>
+        </div>
+        <div class="box">
+          <h3>extra links</h3>
+          <a href=""><i class="fas fa-arrow-right"></i>account info</a>
+          <a href=""><i class="fas fa-arrow-right"></i>ordered items</a>
+          <a href=""><i class="fas fa-arrow-right"></i>privacy policy</a>
+          <a href=""><i class="fas fa-arrow-right"></i>payment method</a>
+          <a href=""><i class="fas fa-arrow-right"></i>our services</a>
+        </div>
+        <div class="box">
+          <h3>contact info</h3>
+          <a href=""><i class="fas fa-phone"></i>+92 315 2538960</a>
+          <a href=""><i class="fas fa-phone"></i>+92 345 2724547</a>
+          <a href=""><i class="fas fa-envelope"></i>sabirowais888@gmail.com</a>
+          <img src="./images/map.jpg" width="200" alt="" />
+        </div>
+      </div>
+      <div class="share">
+        <a href="" class="fab fa-facebook-f"></a>
+        <a href="" class="fab fa-twitter"></a>
+        <a href="" class="fab fa-instagram"></a>
+        <a href="" class="fab fa-linkedin"></a>
+        <a href="" class="fab fa-pinterest"></a>
+      </div>
+      <div class="sub-footer">all rights reserved</div>
+    </section>
+    <!-- footer section end -->
+    <!-- loader -->
+    <div class="loader-container">
+      <img src="./images/stationery-unscreen.gif" width="100" alt="" />
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
